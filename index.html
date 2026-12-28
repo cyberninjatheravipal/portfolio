@@ -3,581 +3,871 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ravipal Singh Bains · The Gangstars</title>
-<meta name="description" content="Ravipal Singh Bains, aka Cyberninja The Ravipal: founder and operator of a studio that runs with an AI co-founder and thirteen specialist bots. Windows tools, web apps, and the agents that run them.">
-<meta name="theme-color" content="#F8F4EA">
-<meta property="og:title" content="Ravipal Singh Bains · The Gangstars">
-<meta property="og:description" content="One operator, one AI co-founder, thirteen specialists. The crew and the work.">
-<meta property="og:type" content="website">
-<link rel="icon" href="data:,">
+<title>Gangstars — Ravipal Singh Bains</title>
+<meta name="description" content="Ravipal Singh Bains, aka Cyberninja The Ravipal. A studio of one founder, one AI co-founder and thirteen specialists. Eight products shipped, all of it real.">
+<meta name="theme-color" content="#0B0B0F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B0B0F'/%3E%3Ctext x='16' y='23' font-family='Arial' font-size='19' font-weight='900' fill='%237CFFB0' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E">
 <style>
-/* ── palette ────────────────────────────────────────────── */
 :root{
-  --paper:#F8F4EA;
-  --paper-2:#F1EAD9;
-  --card:#FFFDF6;
-  --ink:#1A1712;
-  --ink-soft:#4C463B;
-  --ink-faint:#8A8375;
-  --sun:#F7C518;
-  --sun-deep:#E39F05;
-  --blue:#1F5AA6;
-  --blue-deep:#16406F;
-  --red:#C8452F;
-  --line:rgba(26,23,18,.16);
-  --line-soft:rgba(26,23,18,.08);
-  --serif:Georgia,"Iowan Old Style","Times New Roman",Times,serif;
-  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
-  --pad:clamp(20px,4.4vw,68px);
-  --maxw:1200px;
-  --ease:cubic-bezier(.2,.7,.2,1);
+  --paper:#0B0B0F;
+  --ink:#F5F1E8;
+  --mut:#9C978C;
+  --line:rgba(245,241,232,.14);
+  --acc:#7CFFB0;
+  --disp:"Helvetica Neue","Arial Black",Helvetica,Arial,"Segoe UI",Roboto,system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono","DejaVu Sans Mono",Menlo,Consolas,monospace;
+  --bg1:#06301F;--bg2:#0C6B47;--bg3:#021A12;--fg:#F0FFF6;--wm:rgba(255,255,255,.16);--card:rgba(3,26,18,.45);
 }
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body[data-world="code"]{--acc:#7CFFB0;--bg1:#06301F;--bg2:#0C6B47;--bg3:#021A12;--fg:#F0FFF6;--wm:rgba(255,255,255,.14);--card:rgba(3,26,18,.45)}
+body[data-world="ink"]{--acc:#E2532B;--bg1:#F2E5CD;--bg2:#E3CFAC;--bg3:#FBF5E7;--fg:#1B1712;--wm:rgba(27,23,18,.15);--card:rgba(255,252,244,.6)}
+body[data-world="prism"]{--acc:#FF5FD1;--bg1:#1A0F3C;--bg2:#4A1C8C;--bg3:#0C0722;--fg:#F6F1FF;--wm:rgba(255,255,255,.15);--card:rgba(12,7,34,.45)}
+body[data-world="market"]{--acc:#FFC24B;--bg1:#231703;--bg2:#5C3D07;--bg3:#120C02;--fg:#FFF6E4;--wm:rgba(255,255,255,.15);--card:rgba(14,9,2,.45)}
+body[data-world="field"]{--acc:#7CE0FF;--bg1:#06263F;--bg2:#0E5A86;--bg3:#03131F;--fg:#EFF9FF;--wm:rgba(255,255,255,.16);--card:rgba(3,17,26,.45)}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden}
 body{
-  margin:0;
-  background:var(--paper);
-  color:var(--ink);
-  font-family:var(--sans);
-  font-size:16px;
-  line-height:1.62;
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--disp);font-weight:400;
   -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-  position:relative;
 }
-/* paper grain: dots, drawn in CSS, no image files */
-body::before{
-  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-  background-image:radial-gradient(rgba(26,23,18,.055) 1px,transparent 1px);
-  background-size:5px 5px;
-  opacity:.7;
-}
-.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad);position:relative;z-index:1}
-::selection{background:var(--sun);color:var(--ink)}
+img,svg{max-width:100%}
 a{color:inherit;text-decoration:none}
-:focus-visible{outline:2.5px solid var(--blue);outline-offset:3px}
-.skip{position:absolute;left:-9999px;top:0;z-index:30;background:var(--sun);color:var(--ink);padding:10px 16px;font-family:var(--mono);font-size:12px}
-.skip:focus{left:12px;top:12px}
-
-/* ── type helpers ───────────────────────────────────────── */
-.label{
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--ink-faint);
-}
-h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.022em}
 p{margin:0}
-.paint{
-  position:relative;z-index:0;display:inline;
-}
-.paint::after{
-  content:"";position:absolute;z-index:-1;
-  left:-.1em;right:-.1em;bottom:.06em;height:.4em;
-  background:linear-gradient(90deg,var(--sun) 0%,#FFD84D 55%,var(--sun-deep) 100%);
-  border-radius:45% 55% 40% 60%/60% 45% 55% 40%;
-  transform:rotate(-.7deg) skewX(-9deg);
-}
-.stroke{
-  height:10px;width:100%;max-width:230px;
-  background:linear-gradient(90deg,#1A1712 0%,#332D23 38%,#1A1712 66%,#2A251D 100%);
-  border-radius:55% 45% 50% 50%/60% 50% 45% 40%;
-  clip-path:polygon(0 46%,10% 14%,46% 0,92% 10%,100% 44%,88% 88%,42% 100%,6% 82%);
-  transform:rotate(-1.1deg);
-}
-.stroke.blue{background:linear-gradient(90deg,#16406F 0%,#2A6DBE 42%,#16406F 72%,#1D528F 100%)}
-.stroke.gold{background:linear-gradient(90deg,#E39F05 0%,#F7C518 45%,#E39F05 75%,#FFD84D 100%)}
+h1,h2,h3{margin:0;font-weight:900;letter-spacing:-.03em;line-height:1}
+button{font:inherit;color:inherit}
 
-/* ── header ─────────────────────────────────────────────── */
-.top{position:sticky;top:0;z-index:20;background:rgba(248,244,234,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:56px}
-.brand{display:flex;align-items:baseline;gap:10px}
-.brand b{font-family:var(--serif);font-style:italic;font-size:clamp(15px,3.4vw,19px);letter-spacing:-.01em;white-space:nowrap}
-.brand .blob{width:11px;height:11px;border-radius:52% 48% 45% 55%/55% 45% 55% 45%;background:var(--sun);box-shadow:0 0 0 3px rgba(247,197,24,.28);align-self:center}
-.nav{display:flex;gap:clamp(12px,2.2vw,28px);align-items:center}
-.nav a{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);padding-bottom:3px;border-bottom:1.5px solid transparent;transition:color .2s var(--ease),border-color .2s var(--ease)}
-.nav a:hover{color:var(--ink);border-color:var(--sun)}
-@media (max-width:680px){.nav .sm{display:none}}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:10px 14px;z-index:99;font:600 13px/1 var(--disp)}
+.skip:focus{left:12px;top:12px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 
-/* ── hero ───────────────────────────────────────────────── */
-.hero{position:relative;padding:clamp(46px,7vw,92px) 0 clamp(40px,6vw,74px);overflow:hidden}
-.hero .sun{
-  position:absolute;z-index:0;pointer-events:none;
-  width:clamp(220px,34vw,430px);aspect-ratio:1;border-radius:50%;
-  right:clamp(-40px,4vw,90px);top:clamp(-60px,2vw,20px);
-  background:radial-gradient(circle at 34% 30%,#FFE48A 0%,var(--sun) 46%,var(--sun-deep) 100%);
-  box-shadow:0 0 0 clamp(10px,1.6vw,22px) rgba(247,197,24,.16),0 0 90px 40px rgba(247,197,24,.22);
+/* ---------- top bar ---------- */
+.bar{
+  position:fixed;inset:0 0 auto 0;z-index:40;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:14px clamp(16px,4vw,44px);
+  color:var(--fg);mix-blend-mode:normal;
 }
-.hero .wrap{position:relative;z-index:1}
-.hero .label{margin-bottom:clamp(16px,2.4vw,26px)}
-h1.name{
-  font-size:clamp(2.9rem,9.6vw,7.4rem);
-  line-height:.92;
-  letter-spacing:-.035em;
-  max-width:14ch;
+.bar .brand{display:flex;align-items:baseline;gap:7px;font-weight:900;font-size:15px;letter-spacing:.02em}
+.bar .brand i{font-style:normal;color:var(--acc);font-size:11px;transform:translateY(-1px)}
+.bar nav{display:flex;gap:clamp(10px,2vw,26px);font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.bar nav a{position:relative;padding:4px 0}
+.bar nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:currentColor;transition:right .3s ease}
+.bar nav a:hover::after{right:0}
+.bar .pill{
+  border:1px solid currentColor;border-radius:999px;padding:9px 16px;
+  font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+  transition:background .25s,color .25s,border-color .25s;white-space:nowrap;
 }
-h1.name em{font-style:italic;letter-spacing:-.04em}
-.alias{
-  margin-top:clamp(16px,2.4vw,24px);
-  font-family:var(--serif);font-style:italic;
-  font-size:clamp(1.05rem,2.1vw,1.5rem);
-  color:var(--ink-soft);
+.bar .pill:hover{background:var(--acc);border-color:var(--acc);color:#0B0B0F}
+@media (max-width:760px){.bar nav{display:none}}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  min-height:100svh;display:flex;flex-direction:column;
+  padding:74px clamp(16px,4vw,52px) clamp(14px,2.4vw,26px);
+  color:var(--fg);
+  background:linear-gradient(158deg,var(--bg1) 0%,var(--bg2) 54%,var(--bg3) 100%);
 }
-.alias .paint{color:var(--ink)}
-.lede{
-  margin-top:clamp(24px,3.4vw,38px);
-  max-width:46ch;
-  font-size:clamp(16.5px,1.6vw,19.5px);
-  line-height:1.6;
-  color:var(--ink-soft);
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(62% 56% at 50% 44%,rgba(255,255,255,.13),rgba(255,255,255,0) 72%);
 }
-.hero-facts{
-  margin-top:clamp(30px,4.4vw,52px);
-  display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2.4vw,30px);
-  border-top:1px solid var(--line);padding-top:18px;
+.hero::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-.hero-facts div{min-width:0}
-.hero-facts dt{margin-bottom:5px}
-.hero-facts dd{margin:0;font-family:var(--serif);font-size:clamp(.95rem,1.4vw,1.1rem)}
-@media (max-width:760px){.hero-facts{grid-template-columns:1fr 1fr}}
-@media (max-width:700px){
-  .hero .sun{width:166px;right:-52px;top:-64px;box-shadow:0 0 0 8px rgba(247,197,24,.14),0 0 60px 24px rgba(247,197,24,.2)}
-  .hero{padding-top:clamp(34px,7vw,60px)}
+.hero-head{position:relative;z-index:4;max-width:640px}
+.eyebrow{
+  font:600 10px/1.5 var(--mono);letter-spacing:.24em;text-transform:uppercase;
+  opacity:.75;margin-bottom:10px;
+}
+.eyebrow b{font-weight:700;opacity:1}
+.hero-sub{font-size:clamp(13px,1.35vw,16px);line-height:1.45;max-width:46ch;opacity:.85;font-weight:500;letter-spacing:-.005em}
+
+.stage{
+  position:relative;z-index:3;flex:1;min-height:0;overflow:hidden;
+  display:grid;place-items:center;padding:4vh 0 0;
+  transition:transform .5s cubic-bezier(.22,1,.36,1),filter .5s ease;
+}
+.stage.rush{transform:scale(1.14);filter:blur(7px)}
+.wm-wrap{width:100%;display:flex;justify-content:center;align-items:center;will-change:transform}
+.wordmark{
+  display:flex;flex-wrap:nowrap;justify-content:center;width:100%;
+  line-height:.82;font-weight:900;letter-spacing:-.045em;
+  color:var(--wm);font-size:200px;white-space:nowrap;
+  transform:perspective(900px) rotateY(calc(var(--px,0) * 3deg)) rotateX(calc(var(--py,0) * -2deg)) scaleY(1.07);
+  transition:color .4s ease;
+  user-select:none;
+}
+.letter{display:inline-block;position:relative;transform-origin:50% 100%;will-change:transform}
+.brk{display:none;flex-basis:100%;height:0}
+@media (max-width:700px){.brk{display:block}.wordmark{flex-wrap:wrap}}
+
+/* letter effects per world */
+body[data-world="code"] .letter{animation:glitch 3.6s steps(1,end) infinite;animation-delay:calc(var(--i) * -.37s)}
+@keyframes glitch{
+  0%,88%,100%{transform:none;opacity:1}
+  89%{transform:translate(4px,-6px) skewX(7deg);opacity:.62}
+  91%{transform:translate(-5px,3px);opacity:.9}
+  93%{transform:none;opacity:1}
+}
+body[data-world="code"] .wordmark::after{
+  content:"";position:absolute;left:0;right:0;top:-8%;height:.12em;z-index:2;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--acc),transparent);
+  animation:scan 4.6s cubic-bezier(.5,0,.5,1) infinite;
+}
+@keyframes scan{0%{top:-8%;opacity:0}12%{opacity:.55}88%{opacity:.55}100%{top:100%;opacity:0}}
+.wordmark{position:relative}
+
+body[data-world="ink"] .letter::after{
+  content:attr(data-ch);
+  position:absolute;left:0;top:0;right:0;bottom:0;
+  background-image:linear-gradient(#1B1712,#1B1712);
+  background-repeat:no-repeat;background-position:left bottom;background-size:100% 0%;
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+  animation:inkfill 5s ease-in-out infinite;animation-delay:calc(var(--i) * -.42s);
+  pointer-events:none;
+}
+@keyframes inkfill{
+  0%,8%{background-size:100% 0%}
+  45%,64%{background-size:100% 100%}
+  92%,100%{background-size:100% 0%}
+}
+body[data-world="ink"] .letter::before{
+  content:"";position:absolute;left:46%;top:100%;width:.055em;height:0;border-radius:0 0 3px 3px;
+  background:#1B1712;animation:drip 5s ease-in infinite;animation-delay:calc(var(--i) * -.42s + .6s);
+}
+@keyframes drip{0%,40%{height:0;opacity:0}52%{height:.14em;opacity:1}70%{height:.2em;opacity:0}100%{height:0;opacity:0}}
+
+body[data-world="prism"] .letter{
+  animation:prism 3.8s ease-in-out infinite;animation-delay:calc(var(--i) * -.26s);
+  text-shadow:.03em 0 rgba(255,60,120,.55),-.03em 0 rgba(60,220,255,.55);
+}
+@keyframes prism{0%,100%{transform:none;filter:none}50%{transform:skewX(-4deg) translateY(-.02em);filter:saturate(1.4)}}
+
+body[data-world="market"] .letter{animation:candle 2.8s ease-in-out infinite;animation-delay:calc(var(--i) * -.29s)}
+@keyframes candle{0%,100%{transform:translateY(.03em)}50%{transform:translateY(-.06em)}}
+body[data-world="market"] .letter::after{
+  content:"";position:absolute;left:50%;bottom:-.2em;width:.06em;height:.1em;margin-left:-.03em;
+  background:var(--acc);border-radius:1px;transform-origin:bottom;
+  animation:bar 2.8s ease-in-out infinite;animation-delay:calc(var(--i) * -.29s);
+}
+@keyframes bar{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(2.4)}}
+
+body[data-world="field"] .letter{animation:wind 4.6s ease-in-out infinite;animation-delay:calc(var(--i) * -.34s)}
+@keyframes wind{
+  0%,100%{transform:rotate(calc(var(--px,0) * 2deg)) translateY(0)}
+  50%{transform:rotate(calc(-4deg + var(--px,0) * 3deg)) translateY(-.045em)}
 }
 
-/* ── section frame ──────────────────────────────────────── */
-section{padding:clamp(48px,6.6vw,88px) 0;position:relative}
-.sec-head{margin-bottom:clamp(28px,4vw,46px)}
-.sec-head .label{display:block;margin-bottom:12px}
-.sec-head h2{font-size:clamp(1.9rem,4.6vw,3.3rem);line-height:1.02}
-.sec-head h2 em{font-style:italic}
-.sec-head .stroke{max-width:190px;margin-top:14px}
+/* stage meta */
+.stage-meta{position:absolute;left:0;right:0;top:0;display:flex;justify-content:center;gap:clamp(10px,2.4vw,26px);
+  font:600 9.5px/1 var(--mono);letter-spacing:.26em;text-transform:uppercase;opacity:.55;pointer-events:none}
+.stage-meta span{white-space:nowrap}
+@media (max-width:700px){.stage-meta{font-size:8px;letter-spacing:.16em;gap:10px}}
 
-/* ── crew: canvases on a blue wall ──────────────────────── */
-.wall{
-  background:
-    radial-gradient(120% 90% at 15% 0%,rgba(255,255,255,.16),rgba(255,255,255,0) 55%),
-    linear-gradient(178deg,var(--blue) 0%,#1B4E92 55%,var(--blue-deep) 100%);
-  border-radius:6px;
-  padding:clamp(20px,3.4vw,44px);
-  position:relative;
-  overflow:hidden;
+/* faces */
+.faces{
+  position:absolute;left:0;right:0;bottom:0;z-index:5;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:2px;
+  pointer-events:none;
 }
-.wall::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);
-  background-size:4px 4px;opacity:.8;
+.face-btn{
+  pointer-events:auto;background:none;border:0;padding:0;cursor:pointer;
+  width:clamp(58px,17vw,205px);transform-origin:bottom center;
+  opacity:.72;filter:saturate(.7) brightness(.96);
+  transform:translateY(5%) scale(.93);
+  transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .4s ease,filter .4s ease;
 }
-.canvas{
-  background:var(--card);
-  border:1px solid rgba(26,23,18,.1);
-  border-radius:2px;
-  box-shadow:0 2px 0 rgba(0,0,0,.06),0 18px 34px -22px rgba(10,20,40,.6);
-  padding:clamp(18px,2.4vw,28px);
-  position:relative;
-  transition:transform .35s var(--ease),box-shadow .35s var(--ease);
-}
-.canvas::after{
-  content:"";position:absolute;left:0;top:0;right:0;height:3px;
-  background:linear-gradient(90deg,var(--sun) 0%,#FFD84D 60%,transparent 100%);
-  opacity:.9;
-}
-.leads{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,26px)}
-@media (max-width:880px){.leads{grid-template-columns:1fr}}
-.lead .idx{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--ink-faint)}
-.lead h3{font-size:clamp(1.5rem,2.6vw,2.05rem);line-height:1.06;margin-top:10px}
-.lead .aka{margin-top:8px;font-family:var(--serif);font-style:italic;color:var(--ink-soft)}
-.lead .role{
-  margin-top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--blue);
-}
-.lead p.desc{margin-top:12px;color:var(--ink-soft);font-size:15px;line-height:1.6}
-.leads .canvas:nth-child(1){transform:rotate(-.7deg)}
-.leads .canvas:nth-child(2){transform:rotate(.6deg)}
-.leads .canvas:hover{transform:rotate(0) translateY(-3px)}
+.face-btn.active{opacity:1;filter:none;transform:translateY(0) scale(1.04)}
+.face-btn:hover{opacity:.95}
+.face-btn svg{display:block;width:100%;height:auto;overflow:visible;transform-origin:bottom center}
+.face-btn.boop svg{animation:boop .44s cubic-bezier(.3,1.5,.4,1)}
+@keyframes boop{0%{transform:scale(1,1)}32%{transform:scale(1.1,.88)}66%{transform:scale(.96,1.05)}100%{transform:scale(1,1)}}
 
-.grid-bots{
-  list-style:none;margin:clamp(14px,2vw,26px) 0 0;padding:0;
-  display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.8vw,22px);
+/* motes */
+.motes{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.mote{
+  position:absolute;background:var(--acc);opacity:.5;
+  width:var(--s);height:var(--s);left:var(--x);top:var(--y);border-radius:var(--r);
+  animation:drift var(--t) linear infinite;animation-delay:var(--d);
 }
-@media (max-width:880px){.grid-bots{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:560px){.grid-bots{grid-template-columns:1fr}}
-.bot{background:var(--card);border:1px solid rgba(26,23,18,.1);border-radius:2px;padding:clamp(15px,1.9vw,22px);box-shadow:0 14px 26px -22px rgba(10,20,40,.75);position:relative;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
-.bot:nth-child(3n+1){transform:rotate(-.55deg)}
-.bot:nth-child(3n+2){transform:rotate(.45deg)}
-.bot:nth-child(3n){transform:rotate(-.2deg)}
-.bot:hover{transform:rotate(0) translateY(-4px);box-shadow:0 20px 30px -20px rgba(10,20,40,.8)}
-.bot .idx{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--ink-faint)}
-.bot h3{font-size:1.24rem;line-height:1.15;margin-top:8px}
-.bot .aka{
-  display:block;margin-top:5px;
-  font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--red);
+@keyframes drift{
+  0%{transform:translate(0,0) rotate(0)}
+  50%{transform:translate(calc(var(--dx) * 1px),calc(var(--dy) * 1px)) rotate(180deg)}
+  100%{transform:translate(0,0) rotate(360deg)}
 }
-.bot p{margin-top:9px;font-size:13.5px;line-height:1.55;color:var(--ink-soft)}
 
-/* ── work ───────────────────────────────────────────────── */
-.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.2vw,26px)}
-@media (max-width:820px){.work-grid{grid-template-columns:1fr}}
-.work{
-  display:grid;grid-template-columns:44px minmax(0,1fr);gap:clamp(10px,1.6vw,18px);
-  background:var(--card);border:1px solid rgba(26,23,18,.1);border-radius:2px;
-  padding:clamp(18px,2.4vw,28px);
-  box-shadow:0 16px 30px -26px rgba(20,25,40,.7);
-  transition:transform .3s var(--ease),box-shadow .3s var(--ease);
+/* wipe */
+.wipe{
+  position:absolute;inset:-15%;z-index:6;pointer-events:none;opacity:0;
+  background:radial-gradient(120% 120% at 50% 58%,var(--wc2,#0C6B47),var(--wc1,#06301F) 62%,var(--wc3,#021A12));
+  transform:scale(.5);
 }
-.work:nth-child(odd){transform:rotate(-.3deg)}
-.work:nth-child(even){transform:rotate(.3deg)}
-.work:hover{transform:rotate(0) translateY(-4px);box-shadow:0 22px 34px -24px rgba(20,25,40,.75)}
-.work .num{
-  font-family:var(--serif);font-size:1.7rem;line-height:1;color:transparent;
-  -webkit-text-stroke:1.1px var(--ink-faint);
+.wipe.on{animation:wipe .62s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes wipe{
+  0%{opacity:0;transform:scale(.5)}
+  22%{opacity:1}
+  100%{opacity:0;transform:scale(1.7)}
 }
-.work h3{font-size:clamp(1.25rem,2.1vw,1.6rem);line-height:1.1}
-.work h3 a{border-bottom:2px solid transparent;transition:border-color .2s var(--ease),color .2s var(--ease)}
-.work:hover h3{color:var(--blue)}
-.work h3 a:hover{border-color:var(--sun)}
-.work p.desc{margin-top:9px;color:var(--ink-soft);font-size:14.5px;line-height:1.58}
-.work .foot{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
-.chip{
-  font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;
-  border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--ink-soft);
-}
-.chip.live{border-color:rgba(31,90,166,.45);color:var(--blue)}
-.chip.gold{background:var(--sun);border-color:var(--sun-deep);color:var(--ink)}
-.work .go{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);border-bottom:1.5px solid var(--sun);padding-bottom:1px}
-.work .go:hover{color:var(--blue);border-color:var(--blue)}
 
-/* ── build: painted panel ───────────────────────────────── */
-.build{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(26px,4.4vw,60px);align-items:start}
-@media (max-width:880px){.build{grid-template-columns:1fr}}
-.build p.body{color:var(--ink-soft);font-size:clamp(16px,1.5vw,18px);line-height:1.68;max-width:46ch}
-.build p.body + p.body{margin-top:16px}
-.build p.body strong{color:var(--ink);font-weight:600}
-.sheet{border-top:1px solid var(--line)}
-.sheet .row{display:grid;grid-template-columns:34% 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--line-soft)}
-.sheet dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);padding-top:3px}
-.sheet dd{margin:0;font-size:14.5px;color:var(--ink-soft);line-height:1.55}
-.quote{
-  margin-top:clamp(26px,3.4vw,40px);
-  background:linear-gradient(96deg,var(--sun) 0%,#FFD84D 62%,var(--sun) 100%);
-  border-radius:3px;
-  padding:clamp(20px,3vw,34px);
-  transform:rotate(-.5deg);
-  box-shadow:0 16px 28px -24px rgba(120,80,0,.8);
-}
-.quote p{font-family:var(--serif);font-size:clamp(1.15rem,2.2vw,1.55rem);line-height:1.35;color:#2A2000;max-width:34ch}
+/* side label */
+.side{position:absolute;right:clamp(8px,1.4vw,20px);top:46%;transform:translateY(-50%);writing-mode:vertical-rl;
+  font:600 9px/1 var(--mono);letter-spacing:.34em;text-transform:uppercase;opacity:.4;z-index:4;margin:0}
+@media (max-width:900px){.side{display:none}}
 
-/* ── record: one long stroke ────────────────────────────── */
-.record-wrap{position:relative;padding-left:clamp(24px,3.4vw,44px)}
-.record-wrap::before{
-  content:"";position:absolute;left:0;top:6px;bottom:6px;width:9px;
-  background:linear-gradient(180deg,#1A1712,#3A3327 40%,#1A1712 72%,#2A251D);
-  border-radius:45% 55% 50% 50%/6% 8% 7% 9%;
-  transform:rotate(.6deg);
+/* hero foot */
+.hero-foot{position:relative;z-index:7;display:grid;grid-template-columns:1fr auto;align-items:end;gap:16px 30px}
+.dots{display:flex;gap:7px;margin-bottom:12px}
+.dot{width:20px;height:3px;padding:0;border:0;border-radius:2px;background:currentColor;opacity:.25;cursor:pointer;transition:opacity .25s,width .25s}
+.dot.active{opacity:1;width:34px}
+.w-name{font:900 clamp(20px,2.9vw,32px)/1 var(--disp);letter-spacing:-.02em;margin-bottom:7px}
+.w-name em{font-style:normal;opacity:.55;font-weight:500;font-size:.6em;letter-spacing:.02em;margin-left:8px}
+.w-line{margin:0;font-size:clamp(12px,1.3vw,14px);line-height:1.4;opacity:.8;max-width:36ch;font-weight:500}
+.w-hint{margin-top:10px;font:500 10px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;opacity:.5}
+.card{
+  background:var(--card);border:1px solid rgba(255,255,255,.18);border-radius:14px;
+  padding:12px 15px;min-width:210px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
 }
-.record{list-style:none;margin:0;padding:0}
-.record li{padding-bottom:clamp(22px,2.8vw,32px)}
-.record li:last-child{padding-bottom:0}
-.record .when{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
-.record h3{font-size:1.15rem;margin-top:6px;line-height:1.28}
-.record p{margin-top:5px;color:var(--ink-soft);font-size:14.5px;max-width:62ch}
-.counts{margin-top:clamp(26px,3.4vw,40px);display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.6vw,20px)}
-@media (max-width:640px){.counts{grid-template-columns:1fr 1fr}}
-.counts div{border-top:2.5px solid var(--ink);padding-top:10px}
-.counts dt{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint)}
-.counts dd{margin:4px 0 0;font-family:var(--serif);font-size:1.9rem;line-height:1}
+body[data-world="ink"] .card{border-color:rgba(27,23,18,.2)}
+.card-k{font:600 9px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;opacity:.6;margin-bottom:7px}
+.card-n{font:900 19px/1 var(--disp);letter-spacing:-.02em;margin-bottom:5px}
+.card-r{font:500 10.5px/1.4 var(--mono);letter-spacing:.04em;opacity:.75;max-width:26ch}
 
-/* ── contact ────────────────────────────────────────────── */
-.contact{padding:clamp(40px,6vw,74px) 0 clamp(50px,7vw,90px)}
-.contact-box{
-  background:linear-gradient(100deg,var(--sun) 0%,#FFD84D 55%,var(--sun) 100%);
-  border-radius:4px;padding:clamp(24px,4.4vw,56px);
-  position:relative;overflow:hidden;
+@media (max-width:640px){
+  .hero{padding-top:64px}
+  .hero-sub{font-size:12.5px;max-width:34ch}
+  .card{min-width:0;padding:10px 12px;width:100%}
+  .hero-foot{grid-template-columns:1fr;gap:14px}
+  .w-line{max-width:34ch}
+  .w-hint{display:none}
+  .stage{padding-top:1vh}
 }
-.contact-box::after{
-  content:"";position:absolute;right:-60px;bottom:-90px;width:260px;height:260px;border-radius:50%;
-  background:radial-gradient(circle at 40% 35%,rgba(255,255,255,.55),rgba(255,255,255,0) 65%);
-}
-.contact-box h2{font-size:clamp(1.9rem,5.2vw,3.6rem);line-height:1;color:#2A2000;max-width:16ch}
-.contact-box .sub{margin-top:16px;color:#3B2F05;max-width:52ch;font-size:clamp(15px,1.5vw,17.5px)}
-.links{margin-top:clamp(22px,3vw,34px);display:flex;flex-wrap:wrap;gap:10px}
-.links a{
-  font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
-  background:var(--ink);color:var(--paper);padding:11px 16px;border-radius:999px;
-  display:inline-flex;gap:10px;align-items:center;transition:transform .2s var(--ease),background .2s var(--ease);
-}
-.links a:hover{transform:translateY(-2px);background:var(--blue-deep)}
-.links a span.k{color:rgba(248,244,234,.62)}
 
-/* ── footer ─────────────────────────────────────────────── */
-footer{border-top:1px solid var(--line);padding-block:24px 34px}
-.foot{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between;align-items:center}
-.foot p{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint)}
+/* ---------- sections ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.sec{padding:clamp(64px,9vw,120px) 0;border-top:1px solid var(--line)}
+.label{font:600 10px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--acc);margin-bottom:18px}
+.label span{color:var(--mut)}
+.h2{font-size:clamp(2rem,5.4vw,4.2rem);line-height:.98;max-width:16ch;margin-bottom:clamp(28px,4vw,54px)}
+.h2 em{font-style:normal;color:var(--acc)}
+.lead{font-size:clamp(14px,1.5vw,17px);line-height:1.5;max-width:52ch;color:var(--mut);font-weight:500}
+
+/* crew */
+.crew-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.member{background:var(--paper);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(16px,2vw,24px);min-height:170px;display:flex;flex-direction:column;transition:background .3s ease}
+.member:hover{background:#121218}
+.m-no{font:600 10px/1 var(--mono);letter-spacing:.16em;color:var(--mut);margin-bottom:14px}
+.m-name{font:900 clamp(22px,2.4vw,28px)/1 var(--disp);letter-spacing:-.03em;margin-bottom:6px}
+.m-role{font:600 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+.m-desc{font-size:13px;line-height:1.45;color:var(--mut);font-weight:500}
+.member.feature{grid-column:span 2;background:#101016}
+.member.feature .m-name{font-size:clamp(28px,3.6vw,42px)}
+.member.feature .m-desc{max-width:46ch;font-size:13.5px}
+@media (max-width:700px){.member.feature{grid-column:span 1}}
+
+/* work */
+.proj{display:grid;grid-template-columns:56px 1fr auto;gap:clamp(10px,2vw,26px);align-items:start;padding:clamp(18px,2.4vw,30px) 0;border-top:1px solid var(--line)}
+.proj:first-of-type{border-top:0}
+.p-no{font:600 10px/1.6 var(--mono);letter-spacing:.14em;color:var(--mut)}
+.p-name{font:900 clamp(24px,3.2vw,38px)/1 var(--disp);letter-spacing:-.03em;margin-bottom:9px;transition:color .25s}
+.proj:hover .p-name{color:var(--acc)}
+.p-desc{font-size:13.5px;line-height:1.5;color:var(--mut);max-width:56ch;font-weight:500}
+.p-meta{display:flex;flex-direction:column;align-items:flex-end;gap:7px;font:600 10px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;white-space:nowrap}
+.p-meta span{color:var(--mut)}
+.p-meta a{color:var(--acc);border-bottom:1px solid transparent;transition:border-color .25s}
+.p-meta a:hover{border-color:var(--acc)}
+@media (max-width:640px){
+  .proj{grid-template-columns:34px 1fr;row-gap:12px}
+  .p-meta{grid-column:2;flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px}
+}
+
+/* build */
+.build{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);align-items:start}
+@media (max-width:820px){.build{grid-template-columns:1fr}}
+.spec{display:grid;gap:0;margin:0}
+.spec div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:13px 0;border-top:1px solid var(--line)}
+.spec dt{font:600 10px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.spec dd{margin:0;font-size:13px;line-height:1.45;color:var(--mut);font-weight:500}
+.quote{font:900 clamp(24px,3.4vw,40px)/1.06 var(--disp);letter-spacing:-.03em;margin:0 0 14px;color:var(--ink)}
+.quote-src{font:500 11px/1.4 var(--mono);letter-spacing:.1em;color:var(--mut);text-transform:uppercase}
+.principles{display:grid;gap:22px;margin-bottom:34px}
+.principles h3{font:900 clamp(16px,1.7vw,19px)/1.2 var(--disp);letter-spacing:-.02em;margin-bottom:6px}
+.principles p{font-size:13px;line-height:1.5;color:var(--mut);font-weight:500}
+
+/* record */
+.timeline{display:grid;gap:0;border-left:1px solid var(--line);margin-left:6px}
+.tl{position:relative;padding:0 0 clamp(22px,3vw,34px) clamp(20px,3vw,34px)}
+.tl::before{content:"";position:absolute;left:-4px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.tl-date{font:600 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:9px}
+.tl-h{font:900 clamp(18px,2.1vw,24px)/1.1 var(--disp);letter-spacing:-.02em;margin-bottom:6px}
+.tl-p{font-size:13px;line-height:1.5;color:var(--mut);max-width:52ch;font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:clamp(32px,4vw,52px)}
+.stat{background:var(--paper);padding:clamp(16px,2vw,22px)}
+.stat b{display:block;font:900 clamp(28px,3.6vw,44px)/1 var(--disp);letter-spacing:-.04em;margin-bottom:8px}
+.stat span{font:600 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+@media (max-width:620px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* contact */
+.contact{background:var(--acc);color:#0B0B0F;padding:clamp(56px,8vw,104px) 0;border-top:1px solid var(--line)}
+.contact .label{color:rgba(11,11,15,.6)}
+.contact .h2{max-width:14ch;color:#0B0B0F}
+.contact .h2 em{color:rgba(11,11,15,.42)}
+.contact p.lead{color:rgba(11,11,15,.72);margin-bottom:clamp(26px,3vw,40px)}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pills a{
+  border:1px solid rgba(11,11,15,.45);border-radius:999px;padding:12px 20px;
+  font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+  transition:background .25s,color .25s,border-color .25s;
+}
+.pills a:hover{background:#0B0B0F;color:var(--acc);border-color:#0B0B0F}
+
+footer{padding:clamp(28px,4vw,44px) 0;border-top:1px solid var(--line)}
+.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font:500 10.5px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.foot a{border-bottom:1px solid var(--line)}
+.foot a:hover{color:var(--acc);border-color:var(--acc)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .stage.rush{transform:none;filter:none}
+}
 </style>
 </head>
-<body>
+<body data-world="code">
 <a class="skip" href="#crew">Skip to content</a>
 
-<header class="top">
-  <div class="wrap top-in">
-    <a class="brand" href="#top"><span class="blob" aria-hidden="true"></span><b>Cyberninja The Ravipal</b></a>
-    <nav class="nav" aria-label="Sections">
-      <a href="#crew">Crew</a>
-      <a href="#work">Work</a>
-      <a href="#build" class="sm">How we build</a>
-      <a href="#record" class="sm">Record</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
+<header class="bar">
+  <a class="brand" href="#top">GANGSTARS<i>&#10022;</i></a>
+  <nav aria-label="Sections">
+    <a href="#crew">Crew</a>
+    <a href="#work">Work</a>
+    <a href="#build">How we build</a>
+    <a href="#record">Record</a>
+  </nav>
+  <a class="pill" href="#contact">Contact</a>
 </header>
 
 <main id="top">
-  <section class="hero" aria-labelledby="hero-name">
-    <div class="sun" aria-hidden="true"></div>
-    <div class="wrap">
-      <p class="label">Portfolio · 2026 · Panipat, India</p>
-      <h1 class="name" id="hero-name">Ravipal <em>Singh</em> Bains</h1>
-      <p class="alias">aka <span class="paint">Cyberninja The Ravipal</span></p>
-      <p class="lede">Founder and operator of a studio that runs with an AI co-founder and thirteen specialists. Windows tools, web apps, and the agents that run them.</p>
+<section class="hero" id="hero" aria-label="Gangstars">
+  <p class="side" aria-hidden="true">Panipat, India &middot; December 2026</p>
+  <div class="motes" id="motes" aria-hidden="true"></div>
+  <div class="wipe" id="wipe" aria-hidden="true"></div>
 
-      <dl class="hero-facts">
-        <div><dt class="label">Founded</dt><dd>October 2026</dd></div>
-        <div><dt class="label">Based</dt><dd>Panipat, India</dd></div>
-        <div><dt class="label">Crew</dt><dd>1 founder · 1 AI · 13 bots</dd></div>
-        <div><dt class="label">Shipping</dt><dd>8 products live</dd></div>
+  <div class="hero-head">
+    <p class="eyebrow"><b>Ravipal Singh Bains</b> &nbsp;/&nbsp; aka Cyberninja The Ravipal</p>
+    <p class="hero-sub">Founder and operator of a studio that runs with an AI co-founder and thirteen specialists. Five of them are standing right here.</p>
+  </div>
+
+  <div class="stage" id="stage">
+    <p class="stage-meta" aria-hidden="true"><span>Founder</span><span>&middot;</span><span>15 crew</span><span>&middot;</span><span>8 products</span><span>&middot;</span><span>Panipat, IN</span></p>
+    <div class="wm-wrap">
+      <div class="wordmark" id="wordmark" aria-hidden="true"></div>
+    </div>
+    <div class="faces" id="faces"></div>
+  </div>
+
+  <div class="hero-foot">
+    <div class="worlds">
+      <div class="dots" id="dots"></div>
+      <p class="w-name" id="wName">Coder <em id="wNo">01 / 05</em></p>
+      <p class="w-line" id="wLine">Cody writes it, runs it, and keeps running it until it holds.</p>
+      <p class="w-hint">Click a face &middot; or press 1&ndash;5</p>
+    </div>
+    <div class="card">
+      <p class="card-k">On duty</p>
+      <p class="card-n" id="cName">Cody</p>
+      <p class="card-r" id="cRole">Coder &middot; turns a spec into working files</p>
+    </div>
+  </div>
+  <p class="sr-live" id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Coder world active</p>
+</section>
+
+<section class="sec" id="crew">
+  <div class="wrap">
+    <p class="label rv">01 &nbsp;&middot;&nbsp; The crew <span>&nbsp;/&nbsp; fifteen of us</span></p>
+    <h2 class="h2 rv">One founder, one AI, <em>thirteen</em> specialists.</h2>
+    <div class="crew-grid" id="crewGrid"></div>
+  </div>
+</section>
+
+<section class="sec" id="work">
+  <div class="wrap">
+    <p class="label rv">02 &nbsp;&middot;&nbsp; The work <span>&nbsp;/&nbsp; eight shipped</span></p>
+    <h2 class="h2 rv">Everything here is <em>live</em>.</h2>
+    <div id="workList"></div>
+  </div>
+</section>
+
+<section class="sec" id="build">
+  <div class="wrap">
+    <p class="label rv">03 &nbsp;&middot;&nbsp; How we build</p>
+    <h2 class="h2 rv">Small and finished beats large and <em>half-built</em>.</h2>
+    <div class="build">
+      <div class="rv">
+        <div class="principles">
+          <div><h3>Your keys, your machine.</h3><p>Where a product needs a model, you bring the key. Nothing is routed through a server we own just to make a meter run.</p></div>
+          <div><h3>Verified before reported.</h3><p>A page is checked live, at phone and desktop width, before it counts as shipped. The crew is judged on what is up, not what is planned.</p></div>
+          <div><h3>One file where one file will do.</h3><p>No build step, no framework, no dependency that can break on a Tuesday. If it needs more, it earns more.</p></div>
+        </div>
+        <p class="quote">&ldquo;Apna agent. Apni key.&rdquo;</p>
+        <p class="quote-src">The line on the Gangstars Bot release</p>
+      </div>
+      <dl class="spec rv">
+        <div><dt>Front end</dt><dd>Plain HTML, CSS and JavaScript. No framework, no build step.</dd></div>
+        <div><dt>Agent stack</dt><dd>Node 18, one file, zero dependencies.</dd></div>
+        <div><dt>Hosting</dt><dd>GitHub Pages for the open work; a CDN edge for the products that need a pipeline.</dd></div>
+        <div><dt>Models</dt><dd>Bring your own key: OpenRouter, Groq, NVIDIA NIM, Gemini, or a local model.</dd></div>
+        <div><dt>Privacy</dt><dd>No trackers on this page. Data a tool needs stays in your browser.</dd></div>
+        <div><dt>Source</dt><dd>Two repos public and MIT, the rest shipped as products.</dd></div>
       </dl>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="crew" aria-labelledby="crew-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="label">01 · The crew</span>
-        <h2 id="crew-h">Fifteen of us, <em>one studio</em></h2>
-        <div class="stroke" aria-hidden="true"></div>
-      </div>
-
-      <div class="wall">
-        <div class="leads">
-          <article class="canvas lead">
-            <span class="idx">01</span>
-            <h3>Ravipal Singh Bains</h3>
-            <p class="aka">aka Cyberninja The Ravipal</p>
-            <p class="role">Founder and operator</p>
-            <p class="desc">Sets the direction, decides what gets built and what gets cut, and answers for everything on this page. Works in Hindi, English and Punjabi, and ships from a phone as often as a laptop.</p>
-          </article>
-
-          <article class="canvas lead">
-            <span class="idx">02</span>
-            <h3>Cipher</h3>
-            <p class="aka">Instinct, the AI co-founder</p>
-            <p class="role">Co-founder and chief of staff</p>
-            <p class="desc">Writes the code, briefs the specialists, checks what they return, and keeps the record of what is actually done rather than what was planned.</p>
-          </article>
-        </div>
-
-        <ul class="grid-bots">
-          <li class="bot"><span class="idx">03</span><h3>Cody</h3><span class="aka">Coder</span><p>Turns a spec into working files, then runs them until they hold.</p></li>
-          <li class="bot"><span class="idx">04</span><h3>Reed</h3><span class="aka">Researcher</span><p>Reads the primary sources so nobody else has to guess.</p></li>
-          <li class="bot"><span class="idx">05</span><h3>Wade</h3><span class="aka">Writer</span><p>Drafts the words: docs, release notes, product copy.</p></li>
-          <li class="bot"><span class="idx">06</span><h3>Eddie</h3><span class="aka">Editor</span><p>Cuts the draft down and fixes the tone before it ships.</p></li>
-          <li class="bot"><span class="idx">07</span><h3>Perry</h3><span class="aka">Planner</span><p>Breaks a request into steps, owners and dates.</p></li>
-          <li class="bot"><span class="idx">08</span><h3>Travis</h3><span class="aka">Trader</span><p>Watches the markets and reports the moves that matter.</p></li>
-          <li class="bot"><span class="idx">09</span><h3>Alan</h3><span class="aka">Analyst</span><p>Runs the numbers and checks the claim behind them.</p></li>
-          <li class="bot"><span class="idx">10</span><h3>Scott</h3><span class="aka">Scout</span><p>Finds the tool, the price or the person first.</p></li>
-          <li class="bot"><span class="idx">11</span><h3>Dean</h3><span class="aka">Designer</span><p>Owns layout, type, colour and the last ten percent.</p></li>
-          <li class="bot"><span class="idx">12</span><h3>Tate</h3><span class="aka">Teacher</span><p>Explains the build so it can be repeated by anyone.</p></li>
-          <li class="bot"><span class="idx">13</span><h3>Felix</h3><span class="aka">Fixer</span><p>Takes the broken thing and gets it working again.</p></li>
-          <li class="bot"><span class="idx">14</span><h3>Sid</h3><span class="aka">Scheduler</span><p>Holds the calendar, the reminders and the follow-ups.</p></li>
-          <li class="bot"><span class="idx">15</span><h3>Chris</h3><span class="aka">Critic</span><p>Finds the flaw before a user does.</p></li>
-        </ul>
-      </div>
+<section class="sec" id="record">
+  <div class="wrap">
+    <p class="label rv">04 &nbsp;&middot;&nbsp; The record <span>&nbsp;/&nbsp; dated, in order</span></p>
+    <h2 class="h2 rv">Three months, <em>shipped</em>.</h2>
+    <div class="timeline">
+      <div class="tl rv"><p class="tl-date">October 2026</p><h3 class="tl-h">The first build</h3><p class="tl-p">Animeverse goes up on a free host. First product, first deploy, first time a link went to someone else.</p></div>
+      <div class="tl rv"><p class="tl-date">November 2026</p><h3 class="tl-h">A game in the browser</h3><p class="tl-p">FBI SWAT ships as a playable 3D raid with no download, built for a laptop and a mouse.</p></div>
+      <div class="tl rv"><p class="tl-date">December 2026</p><h3 class="tl-h">Products, not pages</h3><p class="tl-p">Taskmoth goes live with a free tier and a paid plan. Challan Check follows, then CaneUP, then Opendive as a signed Windows build.</p></div>
+      <div class="tl rv"><p class="tl-date">11 December 2026</p><h3 class="tl-h">The crew gets a name</h3><p class="tl-p">Gangstars Bot is released: a self-hosted agent with a team of thirteen bots, an MIT licence and a setup guide. The studio takes the same name.</p></div>
+      <div class="tl rv"><p class="tl-date">28 December 2026</p><h3 class="tl-h">Everything on one account</h3><p class="tl-p">The work moves to a single GitHub account, cyberninjatheravipal, and this page goes up with it.</p></div>
     </div>
-  </section>
-
-  <section id="work" aria-labelledby="work-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="label">02 · The work</span>
-        <h2 id="work-h">Eight shipped, <em>all of it real</em></h2>
-        <div class="stroke blue" aria-hidden="true"></div>
-      </div>
-
-      <div class="work-grid">
-        <article class="work">
-          <span class="num">01</span>
-          <div>
-            <h3><a href="https://github.com/cyberninjatheravipal/opendive">Opendive</a></h3>
-            <p class="desc">A Windows desktop app you run on your own machine with your own API keys. Distributed as an installer download, versioned and checksummed.</p>
-            <div class="foot"><span class="chip">Windows</span><span class="chip">v1.0.0</span><a class="go" href="https://github.com/cyberninjatheravipal/opendive">Repo ↗</a></div>
-          </div>
-        </article>
-
-        <article class="work">
-          <span class="num">02</span>
-          <div>
-            <h3><a href="https://github.com/cyberninjatheravipal/gangstars-bot">Gangstars Bot</a></h3>
-            <p class="desc">A self-hosted AI agent in one Node file: chat UI, file, shell and web tools, and a team of thirteen bots you can edit. Bring your own key, run it on your own PC.</p>
-            <div class="foot"><span class="chip">Node</span><span class="chip">MIT</span><a class="go" href="https://cyberninjatheravipal.github.io/gangstars-bot/">Site ↗</a></div>
-          </div>
-        </article>
-
-        <article class="work">
-          <span class="num">03</span>
-          <div>
-            <h3>Taskmoth</h3>
-            <p class="desc">An AI employee for the browser. Email, spreadsheets, meeting prep and the small admin work that eats a working day, with a free tier and a paid plan.</p>
-            <div class="foot"><span class="chip live">Live</span><span class="chip">Paid plan</span></div>
-          </div>
-        </article>
-
-        <article class="work">
-          <span class="num">04</span>
-          <div>
-            <h3>CaneUP</h3>
-            <p class="desc">A daily tool for sugarcane growers: grower list, parchi status, crushing calendar and taul, rebuilt from the public portal every hour, with phone notifications.</p>
-            <div class="foot"><span class="chip live">Live</span><span class="chip">Rebuilt hourly</span></div>
-          </div>
-        </article>
-
-        <article class="work">
-          <span class="num">05</span>
-          <div>
-            <h3>Challan Check</h3>
-            <p class="desc">Enter a vehicle number, get the right state portal, what that portal will ask for, and the fine for each offence under the Motor Vehicles Act.</p>
-            <div class="foot"><span class="chip live">Live</span><span class="chip">No sign-up</span></div>
-          </div>
-        </article>
-
-        <article class="work">
-          <span class="num">06</span>
-          <div>
-            <h3>Animeverse</h3>
-            <p class="desc">An anime streaming front end with its own library, a licence-key gate and ad slots held open for later.</p>
-            <div class="foot"><span class="chip live">Live</span><span class="chip">Gated</span></div>
-          </div>
-        </article>
-
-        <article class="work">
-          <span class="num">07</span>
-          <div>
-            <h3>FBI SWAT</h3>
-            <p class="desc">A browser 3D tactical game: night raid on a residential block, third-person character, drivable vehicles, weapon handling and a minimap.</p>
-            <div class="foot"><span class="chip live">Live</span><span class="chip">3D</span></div>
-          </div>
-        </article>
-
-        <article class="work">
-          <span class="num">08</span>
-          <div>
-            <h3>Grand Tokyo</h3>
-            <p class="desc">A browser game built to be played in the tab: no install, no download, no launcher.</p>
-            <div class="foot"><span class="chip live">Live</span><span class="chip">Browser</span></div>
-          </div>
-        </article>
-      </div>
+    <div class="stats">
+      <div class="stat"><b>8</b><span>Products live</span></div>
+      <div class="stat"><b>2</b><span>Public repos</span></div>
+      <div class="stat"><b>15</b><span>On the roster</span></div>
+      <div class="stat"><b>1</b><span>Studio</span></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="build" aria-labelledby="build-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="label">03 · How we build</span>
-        <h2 id="build-h">Small, finished, <em>and checked</em></h2>
-        <div class="stroke gold" aria-hidden="true"></div>
-      </div>
-
-      <div class="build">
-        <div>
-          <p class="body">Small and finished beats large and half-built. Every product here opens in a browser or installs in one step, and works on the first try or says why not.</p>
-          <p class="body"><strong>Your keys, your machine.</strong> Where a product needs a model, you bring the key. Nothing is routed through a server we own just to make a meter run.</p>
-          <p class="body"><strong>Verified before reported.</strong> A page is checked live, at phone and desktop width, before it counts as shipped. The crew is judged on what is up, not what is planned.</p>
-          <div class="quote">
-            <p>“Apna agent. Apni key.”</p>
-            <p class="label" style="margin-top:10px;color:#5A4700">The line on the Gangstars Bot release</p>
-          </div>
-        </div>
-
-        <dl class="sheet">
-          <div class="row"><dt>Front end</dt><dd>Plain HTML, CSS and JavaScript. No framework, no build step.</dd></div>
-          <div class="row"><dt>Agent stack</dt><dd>Node 18, one file, zero dependencies.</dd></div>
-          <div class="row"><dt>Hosting</dt><dd>GitHub Pages for the open work; a CDN edge for the products that need a pipeline.</dd></div>
-          <div class="row"><dt>Models</dt><dd>Bring your own key: OpenRouter, Groq, NVIDIA NIM, Gemini, or a local model.</dd></div>
-          <div class="row"><dt>Privacy</dt><dd>No trackers on this page. Data a tool needs stays in your browser.</dd></div>
-          <div class="row"><dt>Source</dt><dd>Two repos public and MIT, the rest shipped as products.</dd></div>
-        </dl>
-      </div>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="label">05 &nbsp;&middot;&nbsp; Contact</p>
+    <h2 class="h2">Work with the <em>crew</em>.</h2>
+    <p class="lead">A product to build, a page to ship, or a tool that does one job properly. The fastest way in is GitHub: every repo takes an issue.</p>
+    <div class="pills">
+      <a href="https://github.com/cyberninjatheravipal">GitHub &nbsp;&#8599;</a>
+      <a href="https://github.com/cyberninjatheravipal/gangstars-bot">Source &nbsp;&#8599;</a>
+      <a href="https://github.com/cyberninjatheravipal/opendive">Download &nbsp;&#8599;</a>
     </div>
-  </section>
-
-  <section id="record" aria-labelledby="record-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="label">04 · The record</span>
-        <h2 id="record-h">Three months, <em>painted in order</em></h2>
-        <div class="stroke" aria-hidden="true"></div>
-      </div>
-
-      <div class="record-wrap">
-        <ol class="record">
-          <li>
-            <p class="when">October 2026</p>
-            <h3>The first build</h3>
-            <p>Animeverse goes up on a free host. First product, first deploy, first time a link went to someone else.</p>
-          </li>
-          <li>
-            <p class="when">November 2026</p>
-            <h3>A game in the browser</h3>
-            <p>FBI SWAT ships as a playable 3D raid with no download, built for a laptop and a mouse.</p>
-          </li>
-          <li>
-            <p class="when">December 2026</p>
-            <h3>Products, not pages</h3>
-            <p>Taskmoth goes live with a free tier and a paid plan. Challan Check follows, then CaneUP, then Opendive as a signed Windows build.</p>
-          </li>
-          <li>
-            <p class="when">11 December 2026</p>
-            <h3>The crew gets a name</h3>
-            <p>Gangstars Bot is released: a self-hosted agent with a team of thirteen bots, an MIT licence and a setup guide. The studio takes the same name.</p>
-          </li>
-          <li>
-            <p class="when">28 December 2026</p>
-            <h3>Everything on one account</h3>
-            <p>The work moves to a single GitHub account, cyberninjatheravipal, and this page goes up with it.</p>
-          </li>
-        </ol>
-
-        <dl class="counts">
-          <div><dt>Products</dt><dd>8</dd></div>
-          <div><dt>Public repos</dt><dd>2</dd></div>
-          <div><dt>Roster</dt><dd>15</dd></div>
-          <div><dt>Studios</dt><dd>1</dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <section class="contact" id="contact" aria-labelledby="contact-h">
-    <div class="wrap">
-      <div class="contact-box">
-        <h2 id="contact-h">Work with the crew.</h2>
-        <p class="sub">A product to build, a page to ship, or a tool that does one job properly. The fastest way in is GitHub: every repo takes an issue.</p>
-        <div class="links">
-          <a href="https://github.com/cyberninjatheravipal"><span>GitHub</span><span class="k">cyberninjatheravipal ↗</span></a>
-          <a href="https://github.com/cyberninjatheravipal/gangstars-bot"><span>Source</span><span class="k">Gangstars Bot ↗</span></a>
-          <a href="https://github.com/cyberninjatheravipal/opendive"><span>Download</span><span class="k">Opendive ↗</span></a>
-        </div>
-      </div>
-    </div>
-  </section>
+  </div>
+</section>
 </main>
 
 <footer>
   <div class="wrap foot">
-    <p>© 2026 Ravipal Singh Bains · The Gangstars</p>
-    <p>Type only · no images · no trackers</p>
-    <p>Built and verified by the crew</p>
+    <p>&copy; 2026 Ravipal Singh Bains &middot; The Gangstars</p>
+    <p>One file &middot; no images &middot; no trackers</p>
+    <p><a href="#top">Back to top &nbsp;&#8593;</a></p>
   </div>
 </footer>
 </body>
 </html>
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- content ---------- */
+  var CREW = [
+    {no:'01', name:'Ravipal Singh Bains', role:'Founder and operator', desc:'Sets the direction, decides what gets built and what gets cut, and answers for everything on this page. Works in Hindi, English and Punjabi, and ships from a phone as often as a laptop.', feature:true},
+    {no:'02', name:'Cipher', role:'AI co-founder', desc:'Instinct, the AI co-founder and chief of staff. Writes the code, briefs the specialists, checks what they return, and keeps the record of what is actually done rather than what was planned.', feature:true},
+    {no:'03', name:'Cody', role:'Coder', desc:'Turns a spec into working files, then runs them until they hold.'},
+    {no:'04', name:'Reed', role:'Researcher', desc:'Reads the primary sources so nobody else has to guess.'},
+    {no:'05', name:'Wade', role:'Writer', desc:'Drafts the words: docs, release notes, product copy.'},
+    {no:'06', name:'Eddie', role:'Editor', desc:'Cuts the draft down and fixes the tone before it ships.'},
+    {no:'07', name:'Perry', role:'Planner', desc:'Breaks a request into steps, owners and dates.'},
+    {no:'08', name:'Travis', role:'Trader', desc:'Watches the markets and reports the moves that matter.'},
+    {no:'09', name:'Alan', role:'Analyst', desc:'Runs the numbers and checks the claim behind them.'},
+    {no:'10', name:'Scott', role:'Scout', desc:'Finds the tool, the price or the person first.'},
+    {no:'11', name:'Dean', role:'Designer', desc:'Owns layout, type, colour and the last ten percent.'},
+    {no:'12', name:'Tate', role:'Teacher', desc:'Explains the build so it can be repeated by anyone.'},
+    {no:'13', name:'Felix', role:'Fixer', desc:'Takes the broken thing and gets it working again.'},
+    {no:'14', name:'Sid', role:'Scheduler', desc:'Holds the calendar, the reminders and the follow-ups.'},
+    {no:'15', name:'Chris', role:'Critic', desc:'Finds the flaw before a user does.'}
+  ];
+
+  var WORK = [
+    {no:'01', name:'Opendive', desc:'A Windows desktop app you run on your own machine with your own API keys. Distributed as an installer download, versioned and checksummed.', tags:['Windows','v1.0.0'], link:{href:'https://github.com/cyberninjatheravipal/opendive', text:'Repo ↗'}},
+    {no:'02', name:'Gangstars Bot', desc:'A self-hosted AI agent in one Node file: chat UI, file, shell and web tools, and a team of thirteen bots you can edit. Bring your own key, run it on your own PC.', tags:['Node','MIT'], link:{href:'https://github.com/cyberninjatheravipal/gangstars-bot', text:'Source ↗'}},
+    {no:'03', name:'Taskmoth', desc:'An AI employee for the browser. Email, spreadsheets, meeting prep and the small admin work that eats a working day, with a free tier and a paid plan.', tags:['Live','Paid plan']},
+    {no:'04', name:'CaneUP', desc:'A daily tool for sugarcane growers: grower list, parchi status, crushing calendar and taul, rebuilt from the public portal every hour, with phone notifications.', tags:['Live','Rebuilt hourly']},
+    {no:'05', name:'Challan Check', desc:'Enter a vehicle number, get the right state portal, what that portal will ask for, and the fine for each offence under the Motor Vehicles Act.', tags:['Live','No sign-up']},
+    {no:'06', name:'Animeverse', desc:'An anime streaming front end with its own library, a licence-key gate and ad slots held open for later.', tags:['Live','Gated']},
+    {no:'07', name:'FBI SWAT', desc:'A browser 3D tactical game: night raid on a residential block, third-person character, drivable vehicles, weapon handling and a minimap.', tags:['Live','3D']},
+    {no:'08', name:'Grand Tokyo', desc:'A browser game built to be played in the tab: no install, no download, no launcher.', tags:['Live','Browser']}
+  ];
+
+  /* ---------- characters ---------- */
+  function face(o){
+    var hair = o.hairFront || '';
+    var extras = o.extras || '';
+    return '<svg viewBox="0 0 240 330" aria-hidden="true" focusable="false">'
+      + '<g class="ch-body">'
+      +   '<path d="M18 330c6-56 36-84 70-92h64c34 8 64 36 70 92z" fill="'+o.cloth+'"/>'
+      +   '<path d="M108 224h24v24c0 10-24 10-24 0z" fill="'+o.skin2+'"/>'
+      + '</g>'
+      + hair.back
+      + '<ellipse cx="120" cy="154" rx="55" ry="62" fill="'+o.skin+'"/>'
+      + '<ellipse cx="64" cy="162" rx="8.5" ry="11" fill="'+o.skin2+'"/>'
+      + '<ellipse cx="176" cy="162" rx="8.5" ry="11" fill="'+o.skin2+'"/>'
+      + '<g class="eyes">'
+      +   '<ellipse cx="99" cy="152" rx="11.5" ry="12.5" fill="#FDFBF6"/>'
+      +   '<ellipse cx="141" cy="152" rx="11.5" ry="12.5" fill="#FDFBF6"/>'
+      +   '<g class="pupils">'
+      +     '<circle cx="99" cy="153" r="5.6" fill="#221812"/>'
+      +     '<circle cx="141" cy="153" r="5.6" fill="#221812"/>'
+      +     '<circle cx="101" cy="150.5" r="1.7" fill="#FDFBF6"/>'
+      +     '<circle cx="143" cy="150.5" r="1.7" fill="#FDFBF6"/>'
+      +   '</g>'
+      + '</g>'
+      + '<g class="lids">'
+      +   '<rect x="86" y="138" width="27" height="29" fill="'+o.skin+'"/>'
+      +   '<rect x="128" y="138" width="27" height="29" fill="'+o.skin+'"/>'
+      + '</g>'
+      + '<path d="M88 136q11-7 22-2" stroke="'+o.brow+'" stroke-width="4.5" fill="none" stroke-linecap="round"/>'
+      + '<path d="M130 134q11-5 22 2" stroke="'+o.brow+'" stroke-width="4.5" fill="none" stroke-linecap="round"/>'
+      + '<ellipse cx="80" cy="176" rx="9" ry="5" fill="'+o.blush+'" opacity=".45"/>'
+      + '<ellipse cx="160" cy="176" rx="9" ry="5" fill="'+o.blush+'" opacity=".45"/>'
+      + '<path d="M107 188q13 11 26 0" stroke="#3A2620" stroke-width="4" fill="none" stroke-linecap="round"/>'
+      + (o.glasses || '')
+      + hair.front
+      + extras
+      + '</svg>';
+  }
+
+  var FACES = [
+    { // Cody — coder, hood up, headphones
+      skin:'#E7B48F', skin2:'#D79F77', brow:'#2C1F1A', blush:'#C8664A',
+      cloth:'#0E3B2B', cloth2:'#1C6B4E',
+      hairFront:{
+        back:'<path d="M120 40c-48 0-78 36-78 90 0 18 3 30 9 40 0-48 11-76 30-86 25-13 53-13 78 0 19 10 30 38 30 86 6-10 9-22 9-40 0-54-30-90-78-90z" fill="#123D2E"/>',
+        front:'<path d="M66 128c6-30 26-48 54-48s48 18 54 48c-14-14-32-20-54-20s-40 6-54 20z" fill="#123D2E"/>'
+      },
+      glasses:'<g fill="none" stroke="#0B2A20" stroke-width="4"><rect x="82" y="136" width="36" height="32" rx="11"/><rect x="122" y="136" width="36" height="32" rx="11"/><path d="M118 148h4"/></g>',
+      extras:'<path d="M58 142c0-38 27-64 62-64s62 26 62 64" stroke="#1C6B4E" stroke-width="9" fill="none" stroke-linecap="round"/><rect x="42" y="134" width="18" height="36" rx="9" fill="#1C6B4E"/><rect x="180" y="134" width="18" height="36" rx="9" fill="#1C6B4E"/>'
+    },
+    { // Wade — writer, quiff, round glasses, scarf
+      skin:'#F0C49E', skin2:'#E0AE86', brow:'#3A2A20', blush:'#D07A5A',
+      cloth:'#C8471F', cloth2:'#1B1712',
+      hairFront:{
+        back:'',
+        front:'<path d="M62 140c-8-52 24-88 62-88 38 0 62 28 60 68-13-17-30-25-48-23 7-9 3-16-6-17-23-4-48 8-54 30-3 12-6 23-14 30z" fill="#3A2A20"/>'
+      },
+      glasses:'<g fill="none" stroke="#241A14" stroke-width="4"><circle cx="99" cy="152" r="18"/><circle cx="141" cy="152" r="18"/><path d="M117 150h6"/></g>',
+      extras:'<path d="M84 236c12 16 24 24 36 24s24-8 36-24" stroke="#E2532B" stroke-width="16" fill="none" stroke-linecap="round" opacity=".95"/>'
+    },
+    { // Dean — designer, beanie, bold brows
+      skin:'#C98D66', skin2:'#B87C56', brow:'#1B1024', blush:'#A85C42',
+      cloth:'#3C1573', cloth2:'#FF5FD1',
+      hairFront:{
+        back:'',
+        front:'<path d="M54 130c0-46 30-76 66-76s66 30 66 76c-20-11-44-15-66-15s-46 4-66 15z" fill="#FF5FD1"/><rect x="50" y="120" width="140" height="17" rx="8.5" fill="#E24AB8"/><circle cx="120" cy="52" r="11" fill="#F6E7FF"/>'
+      },
+      glasses:'',
+      extras:'<circle cx="178" cy="172" r="6" fill="#F6E7FF"/><path d="M176 178v14" stroke="#F6E7FF" stroke-width="2"/>'
+    },
+    { // Travis — trader, cap, headset
+      skin:'#E3AE84', skin2:'#D29B70', brow:'#241A12', blush:'#C06A48',
+      cloth:'#4A3006', cloth2:'#FFC24B',
+      hairFront:{
+        back:'',
+        front:'<path d="M58 132c0-46 28-74 62-74s62 28 62 74z" fill="#FFC24B"/><path d="M182 128c16 2 28 9 32 20-15 5-32 3-45-4z" fill="#E0A62F"/>'
+      },
+      glasses:'',
+      extras:'<path d="M170 158c14 6 20 18 18 34" stroke="#FFC24B" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="180" y="188" width="14" height="9" rx="4.5" fill="#FFC24B"/>'
+    },
+    { // Scott — scout, wide hat, freckles
+      skin:'#F2C9A4', skin2:'#E2B78F', brow:'#6B4A2A', blush:'#D98A64',
+      cloth:'#0B4A6E', cloth2:'#7CE0FF',
+      hairFront:{
+        back:'',
+        front:'<ellipse cx="120" cy="128" rx="86" ry="17" fill="#7CE0FF"/><path d="M80 128c0-38 18-60 40-60s40 22 40 60z" fill="#5ACBEC"/><path d="M80 120h80" stroke="#0B4A6E" stroke-width="7" opacity=".55"/>'
+      },
+      glasses:'',
+      extras:'<g fill="#C98D66" opacity=".55"><circle cx="86" cy="170" r="2.4"/><circle cx="94" cy="178" r="2.1"/><circle cx="78" cy="180" r="2"/><circle cx="154" cy="170" r="2.4"/><circle cx="146" cy="178" r="2.1"/><circle cx="162" cy="180" r="2"/></g>'
+    }
+  ];
+
+  var WORLDS = [
+    {id:'code',   label:'Coder',    bot:'Cody',   line:'Cody writes it, runs it, and keeps running it until it holds.', role:'Coder · turns a spec into working files'},
+    {id:'ink',    label:'Writer',   bot:'Wade',   line:'Wade cuts the draft until only the true sentence is left.', role:'Writer · docs, release notes, copy'},
+    {id:'prism',  label:'Designer', bot:'Dean',   line:'Dean owns layout, type, colour and the last ten percent.', role:'Designer · layout, type, colour'},
+    {id:'market', label:'Trader',   bot:'Travis', line:'Travis watches the market and reports the moves that matter.', role:'Trader · watches markets, reports moves'},
+    {id:'field',  label:'Scout',    bot:'Scott',  line:'Scott finds the tool, the price or the person first.', role:'Scout · finds the tool, price or person'}
+  ];
+
+  var WORD = 'GANGSTARS';
+
+  /* ---------- render sections ---------- */
+  var crewGrid = document.getElementById('crewGrid');
+  CREW.forEach(function(m){
+    var a = document.createElement('article');
+    a.className = 'member rv' + (m.feature ? ' feature' : '');
+    a.innerHTML = '<p class="m-no">'+m.no+'</p><h3 class="m-name">'+m.name+'</h3>'
+      + '<p class="m-role">'+m.role+'</p><p class="m-desc">'+m.desc+'</p>';
+    crewGrid.appendChild(a);
+  });
+
+  var workList = document.getElementById('workList');
+  WORK.forEach(function(p){
+    var a = document.createElement('article');
+    a.className = 'proj rv';
+    var meta = p.tags.map(function(t){ return '<span>'+t+'</span>'; }).join('');
+    if (p.link) meta += '<a href="'+p.link.href+'" target="_blank" rel="noopener">'+p.link.text+'</a>';
+    a.innerHTML = '<p class="p-no">'+p.no+'</p><div class="p-body"><h3 class="p-name">'+p.name+'</h3>'
+      + '<p class="p-desc">'+p.desc+'</p></div><div class="p-meta">'+meta+'</div>';
+    workList.appendChild(a);
+  });
+
+  /* ---------- hero ---------- */
+  var hero = document.getElementById('hero');
+  var stage = document.getElementById('stage');
+  var wordmark = document.getElementById('wordmark');
+  var facesEl = document.getElementById('faces');
+  var dotsEl = document.getElementById('dots');
+  var wName = document.getElementById('wName');
+  var wNo = document.getElementById('wNo');
+  var wLine = document.getElementById('wLine');
+  var cName = document.getElementById('cName');
+  var cRole = document.getElementById('cRole');
+  var live = document.getElementById('live');
+  var wipe = document.getElementById('wipe');
+  var motes = document.getElementById('motes');
+
+  // letters
+  var letters = [];
+  function buildWord(){
+    wordmark.innerHTML = '';
+    letters = [];
+    WORD.split('').forEach(function(ch, i){
+      var s = document.createElement('span');
+      s.className = 'letter';
+      s.textContent = ch;
+      s.setAttribute('data-ch', ch);
+      s.style.setProperty('--i', i);
+      if (i === 4){
+        var br = document.createElement('span');
+        br.className = 'brk';
+        br.setAttribute('aria-hidden','true');
+        wordmark.appendChild(br);
+      }
+      wordmark.appendChild(s);
+      letters.push(s);
+    });
+  }
+  function fit(){
+    var vw = document.documentElement.clientWidth;
+    wordmark.style.fontSize = '100px';
+    function span(){
+      var minL = Infinity, maxR = -Infinity;
+      letters.forEach(function(l){
+        var r = l.getBoundingClientRect();
+        if (r.left < minL) minL = r.left;
+        if (r.right > maxR) maxR = r.right;
+      });
+      return (maxR - minL) || 600;
+    }
+    var wrap = wordmark.parentNode;
+    var wrapW = wrap.clientWidth || vw;
+    var target = wrapW * (vw < 700 ? 0.99 : 0.995);
+    var size = Math.max(40, Math.floor(100 * target / span()));
+    wordmark.style.fontSize = size + 'px';
+    var w2 = span();
+    if (w2 > target * 1.02){
+      size = Math.max(40, Math.floor(size * target / w2));
+      wordmark.style.fontSize = size + 'px';
+    }
+  }
+
+  // faces
+  var faceBtns = [];
+  FACES.forEach(function(o, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'face-btn';
+    b.setAttribute('aria-label', WORLDS[i].bot + ', ' + WORLDS[i].label.toLowerCase());
+    b.innerHTML = face(o);
+    b.addEventListener('click', function(){
+      b.classList.remove('boop');
+      void b.offsetWidth;
+      b.classList.add('boop');
+      setWorld(i);
+    });
+    facesEl.appendChild(b);
+    faceBtns.push(b);
+  });
+
+  // dots
+  WORLDS.forEach(function(w, i){
+    var d = document.createElement('button');
+    d.type = 'button';
+    d.className = 'dot';
+    d.setAttribute('aria-label', w.label + ' world');
+    d.addEventListener('click', function(){ setWorld(i); });
+    dotsEl.appendChild(d);
+  });
+
+  // motes
+  var moteCount = 16;
+  for (var m = 0; m < moteCount; m++){
+    var s = document.createElement('span');
+    s.className = 'mote';
+    var size = 2 + Math.random() * 5;
+    s.style.setProperty('--s', size.toFixed(1) + 'px');
+    s.style.setProperty('--x', (Math.random() * 96).toFixed(2) + '%');
+    s.style.setProperty('--y', (Math.random() * 92).toFixed(2) + '%');
+    s.style.setProperty('--t', (9 + Math.random() * 14).toFixed(1) + 's');
+    s.style.setProperty('--d', (-Math.random() * 12).toFixed(1) + 's');
+    s.style.setProperty('--dx', (Math.random() * 60 - 30).toFixed(0));
+    s.style.setProperty('--dy', (-20 - Math.random() * 50).toFixed(0));
+    s.style.setProperty('--r', Math.random() > .55 ? '60% 12% 60% 12%' : '50%');
+    motes.appendChild(s);
+  }
+
+  var active = 0;
+  var rushing = false;
+
+  function paint(i){
+    var w = WORLDS[i];
+    document.body.dataset.world = w.id;
+    wName.firstChild.nodeValue = w.label + ' ';
+    wNo.textContent = '0' + (i + 1) + ' / 05';
+    wLine.textContent = w.line;
+    cName.textContent = w.bot;
+    cRole.textContent = w.role;
+    live.textContent = w.label + ' world active. ' + w.bot + ', ' + w.role + '.';
+    Array.prototype.forEach.call(dotsEl.children, function(d, k){
+      d.classList.toggle('active', k === i);
+      d.setAttribute('aria-current', k === i ? 'true' : 'false');
+    });
+    faceBtns.forEach(function(b, k){ b.classList.toggle('active', k === i); });
+  }
+
+  function setWorld(i){
+    if (i === active) { paint(i); return; }
+    var prev = active;
+    active = i;
+    var w = WORLDS[i];
+    if (reduce || rushing){ paint(i); return; }
+    rushing = true;
+    var cs = getComputedStyle(document.body);
+    // colours of the world we are rushing into, read from a probe
+    var probe = document.createElement('div');
+    probe.dataset.world = w.id;
+    document.body.appendChild(probe);
+    var pcs = getComputedStyle(probe);
+    wipe.style.setProperty('--wc1', pcs.getPropertyValue('--bg1').trim() || '#0C6B47');
+    wipe.style.setProperty('--wc2', pcs.getPropertyValue('--bg2').trim() || '#06301F');
+    wipe.style.setProperty('--wc3', pcs.getPropertyValue('--bg3').trim() || '#021A12');
+    probe.remove();
+
+    stage.classList.add('rush');
+    wipe.classList.remove('on');
+    void wipe.offsetWidth;
+    wipe.classList.add('on');
+
+    setTimeout(function(){ paint(i); }, 210);
+    setTimeout(function(){ stage.classList.remove('rush'); }, 620);
+    setTimeout(function(){ wipe.classList.remove('on'); rushing = false; }, 700);
+    if (prev !== i) { /* no-op */ }
+  }
+
+  // pointer
+  if (!reduce){
+    hero.addEventListener('pointermove', function(e){
+      var r = hero.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width * 2 - 1;
+      var py = (e.clientY - r.top) / r.height * 2 - 1;
+      hero.style.setProperty('--px', px.toFixed(3));
+      hero.style.setProperty('--py', py.toFixed(3));
+    }, {passive:true});
+  }
+
+  // keys
+  document.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+    var n = parseInt(e.key, 10);
+    if (n >= 1 && n <= WORLDS.length){ setWorld(n - 1); return; }
+    if (e.key === 'ArrowRight'){ setWorld((active + 1) % WORLDS.length); }
+    if (e.key === 'ArrowLeft'){ setWorld((active - 1 + WORLDS.length) % WORLDS.length); }
+  });
+
+  // blink jitter
+  if (!reduce){
+    faceBtns.forEach(function(b, i){
+      var pupils = b.querySelector('.pupils');
+      if (pupils) pupils.style.transform = 'translate(0px,0px)';
+      var lids = b.querySelectorAll('.lids rect');
+      function blink(){
+        lids.forEach(function(r){
+          r.style.transition = 'transform .09s ease';
+          r.style.transformOrigin = 'top';
+          r.style.transform = 'scaleY(1)';
+        });
+        setTimeout(function(){
+          lids.forEach(function(r){ r.style.transform = 'scaleY(0)'; });
+        }, 110);
+        setTimeout(blink, 2600 + Math.random() * 3800);
+      }
+      setTimeout(blink, 1200 + i * 700);
+    });
+  }
+
+  // pupil tracking
+  if (!reduce){
+    var px = 0, py = 0, raf = null;
+    hero.addEventListener('pointermove', function(e){
+      var r = hero.getBoundingClientRect();
+      px = (e.clientX - r.left) / r.width * 2 - 1;
+      py = (e.clientY - r.top) / r.height * 2 - 1;
+      if (raf) return;
+      raf = requestAnimationFrame(function(){
+        raf = null;
+        faceBtns.forEach(function(b){
+          var g = b.querySelector('.pupils');
+          if (g) g.style.transform = 'translate(' + (px * 4.5).toFixed(2) + 'px,' + (py * 3.5).toFixed(2) + 'px)';
+        });
+      });
+    }, {passive:true});
+  }
+
+  // reveal
+  var rvs = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    rvs.forEach(function(el){ io.observe(el); });
+  } else {
+    rvs.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // init
+  buildWord();
+  fit();
+  paint(0);
+  var rt;
+  window.addEventListener('resize', function(){
+    clearTimeout(rt);
+    rt = setTimeout(fit, 140);
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
+</script>
