@@ -170,12 +170,12 @@ h1.name{
 }
 .strip-in{
   display:flex;flex-wrap:wrap;gap:10px 30px;align-items:center;
-  padding:12px 0;
+  padding-block:12px;
 }
 .strip .mono{color:var(--dim)}
 .strip b{color:var(--paper);font-weight:500}
 @media (max-width:700px){
-  .strip-in{display:grid;gap:7px;padding:14px 0}
+  .strip-in{display:grid;gap:7px;padding-block:14px}
   .strip-in p{display:flex;align-items:center;gap:.55em;letter-spacing:.14em;font-size:10px}
 }
 
@@ -335,7 +335,7 @@ table.sheet td{color:var(--paper)}
 
 /* ── contact ────────────────────────────────────────────── */
 .contact{border-top:1px solid var(--line);background:var(--ink-2)}
-.contact-in{padding:clamp(56px,9vw,110px) 0}
+.contact-in{padding-block:clamp(56px,9vw,110px)}
 .contact h2{
   font-size:clamp(2rem,6vw,4.4rem);line-height:1.02;letter-spacing:-.035em;max-width:18ch;
 }
@@ -354,7 +354,7 @@ table.sheet td{color:var(--paper)}
 footer{border-top:1px solid var(--line)}
 .foot{
   display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center;
-  padding:26px 0 34px;
+  padding-block:26px 34px;
 }
 .foot .mono{font-size:10px;letter-spacing:.16em}
 </style>
@@ -484,7 +484,7 @@ footer{border-top:1px solid var(--line)}
             <h3>Taskmoth</h3>
             <p class="desc">An AI employee for the browser. Email, spreadsheets, meeting prep and the small admin work that eats a working day, with a free tier and a paid plan.</p>
           </div>
-          <p class="meta">Web app<span>Live · Paid plan</span></p>
+          <p class="meta">Web app<span>Paid plan</span></p>
           <span class="go off">Live</span>
         </article>
 
@@ -494,7 +494,7 @@ footer{border-top:1px solid var(--line)}
             <h3>CaneUP</h3>
             <p class="desc">A daily tool for sugarcane growers: grower list, parchi status, crushing calendar and taul, rebuilt from the public portal every hour, with phone notifications.</p>
           </div>
-          <p class="meta">Web app<span>Live · Rebuilt hourly</span></p>
+          <p class="meta">Web app<span>Rebuilt hourly</span></p>
           <span class="go off">Live</span>
         </article>
 
@@ -504,7 +504,7 @@ footer{border-top:1px solid var(--line)}
             <h3>Challan Check</h3>
             <p class="desc">Enter a vehicle number, get the right state portal, what that portal will ask for, and the fine for each offence under the Motor Vehicles Act.</p>
           </div>
-          <p class="meta">Web app<span>Live · No sign-up</span></p>
+          <p class="meta">Web app<span>No sign-up</span></p>
           <span class="go off">Live</span>
         </article>
 
@@ -514,7 +514,7 @@ footer{border-top:1px solid var(--line)}
             <h3>Animeverse</h3>
             <p class="desc">An anime streaming front end with its own library, a licence-key gate and ad slots held open for later.</p>
           </div>
-          <p class="meta">Web<span>Live · Gated</span></p>
+          <p class="meta">Web<span>Gated</span></p>
           <span class="go off">Live</span>
         </article>
 
